@@ -1,0 +1,62 @@
+{
+  "id": "midnight-orbit",
+  "label": "星屿工坊 · Stellar Atelier",
+  "mode": "dark",
+  "seeds": {
+    "background": "#171929",
+    "foreground": "#E1E4F2",
+    "primary": "#BEB1FF",
+    "primaryForeground": "#221B3D",
+    "codeForeground": "#E2DCFC",
+    "sidebar": "#121421",
+    "card": "#272740DF",
+    "homeGlow": "#C9AEFF29",
+    "border": "#AFAEE639",
+    "cardBorder": "#EAC38BBD",
+    "link": "#A5CAFF",
+    "success": "#7DDCC5",
+    "warning": "#F4C785",
+    "error": "#FFA4B0",
+    "sidebarStrong": "#10121E",
+    "cardStrong": "#25283E",
+    "borderStrong": "#C2C2EC73",
+    "cardBorderStrong": "#E6C798C8"
+  },
+  "syntax": {
+    "comment": "#9AA6C4",
+    "punctuation": "#BFC3DC",
+    "property": "#8BD7EC",
+    "deleted": "#FF99AE",
+    "inserted": "#86DEC0",
+    "tag": "#F7A6C4",
+    "constant": "#F4B494",
+    "number": "#F9CE82",
+    "string": "#8EDEC4",
+    "attrName": "#D7B4FA",
+    "builtin": "#7ED4E6",
+    "operator": "#B6C2EC",
+    "variable": "#E4E6F4",
+    "attrValue": "#9AE0D4",
+    "keyword": "#BFA3FF",
+    "function": "#8FBFFF",
+    "className": "#EED89A",
+    "regex": "#F2A6B8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/midnight-orbit-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/midnight-orbit-chat.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/midnight-orbit-chatColumn.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

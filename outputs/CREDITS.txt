@@ -1,0 +1,13 @@
+星屿工坊 · Stellar Atelier ／ 主题与插画署名
+Morning-Mist.jpg 和 Midnight-Orbit.jpg，2560 × 1440，16:9。
+角色为 Gemini 娘（四角星猫耳），原始设计归 ZipZipPipe（胖次狐）等相应权利人所有。
+作者主页 https://space.bilibili.com/4168597
+表情图来自 lmy414 的 ai-chan-sheets 中的第 10 号角色，选用自然微笑与闭眼轻笑两张，经过抠图、发梢调整、调色与原创天文工作室背景合成。
+https://github.com/lmy414/ai-chan-sheets/tree/main/设定图/10_Gemini娘
+对话栏现使用依据设定原创重制的 8 帧 Q 版像素 Gemini 娘精灵表（4 帧慢步循环 + 正面待机 / 猫爪 Wink / 坐地敲笔记本 / 凌空大跳），经绿幕洪泛抠图、去溢色与统一脚底基线对齐，封装为无损透明 WebP；动作与互动编排参考了 Eliza Huang（@eliza_huang）分享的 Antigravity /theme 自定义演示（https://x.com/eliza_huang/status/2134387819594551398），随行变身小跟宠、星尘喷泉及多段彩蛋由 SVG + CSS 实现。
+早期版本曾参考 yiqiangchen2026 的 pixel-ai-chan 第 10 号 Gemini 娘像素素材：
+https://github.com/yiqiangchen2026/pixel-ai-chan/blob/main/characters/10_gemini_chan/sprites/gemini_chan_walk_side2.png
+https://github.com/yiqiangchen2026/pixel-ai-chan/blob/main/characters/10_gemini_chan/sprites/gemini_chan_idle_side2.png
+https://github.com/yiqiangchen2026/pixel-ai-chan/blob/main/CREDITS.md
+本主题沿用上游 CC BY-NC-SA 4.0 协议，非商业用途，分享时请保留署名、注明修改并以相同方式共享。
+https://creativecommons.org/licenses/by-nc-sa/4.0/

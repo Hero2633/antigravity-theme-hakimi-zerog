@@ -1,0 +1,62 @@
+{
+  "id": "morning-mist",
+  "label": "星屿工坊 · Stellar Atelier",
+  "mode": "light",
+  "seeds": {
+    "background": "#E4E8ED",
+    "foreground": "#293245",
+    "primary": "#56458E",
+    "primaryForeground": "#F8F5FE",
+    "codeForeground": "#2D3754",
+    "sidebar": "#D8DEE7",
+    "card": "#F4EFE9DF",
+    "homeGlow": "#9083D028",
+    "border": "#4B537338",
+    "cardBorder": "#9E6A34AD",
+    "link": "#224D82",
+    "success": "#105A4A",
+    "warning": "#7C4710",
+    "error": "#8E3142",
+    "sidebarStrong": "#D4DBE5",
+    "cardStrong": "#EEF1F5",
+    "borderStrong": "#3F4B6B73",
+    "cardBorderStrong": "#8D5E2EC4"
+  },
+  "syntax": {
+    "comment": "#515E74",
+    "punctuation": "#434D66",
+    "property": "#1E556B",
+    "deleted": "#8D3044",
+    "inserted": "#0F594C",
+    "tag": "#853862",
+    "constant": "#8A3F32",
+    "number": "#824212",
+    "string": "#10594B",
+    "attrName": "#6E3F8A",
+    "builtin": "#1D5670",
+    "operator": "#424D70",
+    "variable": "#2E3D5C",
+    "attrValue": "#14575C",
+    "keyword": "#57398C",
+    "function": "#1F4985",
+    "className": "#5D4D14",
+    "regex": "#833452"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/morning-mist-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/morning-mist-chat.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/morning-mist-chatColumn.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# 本地 Python 依赖与构建临时产物（仅保留可复现构建的源码与输入素材）
+work/*
+!work/build_themes.py
+!work/process_sprites.py
+!work/paint.py
+!work/chibi-strip.png
+!work/chibi-sheet-raw.png
+!work/room-night.webp
+!work/room-day.webp
+
+# 重复打包归档与根目录重复媒体（previews/ 已完整收录）
+Stellar-Atelier.zip
+/Orbit.gif
+/Stellar-Atelier.mp4
+
+# Python / 系统临时文件
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+Thumbs.db
