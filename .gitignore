@@ -1,21 +1,31 @@
-# 本地 Python 依赖与构建临时产物（仅保留可复现构建的源码与输入素材）
-work/*
-!work/build_themes.py
-!work/process_sprites.py
-!work/paint.py
-!work/chibi-strip.png
-!work/chibi-sheet-raw.png
-!work/room-night.webp
-!work/room-day.webp
+# 编译与打包产物（由 work/build.py 或 GitHub Actions 自动生成）
+dist/
+*.zip
+Preview.html
+outputs/*.jpg
+stellar-atelier/assets/midnight-orbit-home.svg
+stellar-atelier/assets/midnight-orbit-chat.svg
+stellar-atelier/assets/morning-mist-home.svg
+stellar-atelier/assets/morning-mist-chat.svg
 
-# 重复打包归档与根目录重复媒体（previews/ 已完整收录）
-Stellar-Atelier.zip
-/Orbit.gif
-/Stellar-Atelier.mp4
+# work/ 下默认忽略全部中间产物，仅白名单追踪源码脚本、模板与 2 张核心输入原图
+work/*
+!work/build.py
+!work/build_dark_prism.py
+!work/build_themes.py
+!work/corner_pet.py
+!work/make_hd_act_strip.py
+!work/make_light_home.py
+!work/process_sprites.py
+!work/upgrade_light_breathing.py
+!work/preview_template.html
+!work/aura-dark-home-raw.png
+!work/chibi-sheet-raw.png
 
 # Python / 系统临时文件
 __pycache__/
 *.py[cod]
+.venv/
 *.tmp
 .DS_Store
 Thumbs.db

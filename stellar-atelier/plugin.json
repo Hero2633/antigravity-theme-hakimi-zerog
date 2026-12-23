@@ -2,20 +2,22 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "stellar-atelier",
   "displayName": "星屿工坊 · Stellar Atelier",
-  "version": "1.6.2",
-  "description": "Gemini 娘的私人天文工作室。晨雾与夜轨双模式，窗外有流星雨，全新 Q 版像素小人与会变身的四角星小跟宠沿对话框上沿慢步嬉戏。",
+  "version": "2.5.0",
+  "description": "丝绒午夜曜蓝（Dark）× 云雾柔蓝（Light）护眼双模式现代主题。双模式均重塑侧边栏与设置栏三层阶梯质感，统一电光靛紫主色与呼吸灯氛围，搭配右下角 2× Retina 高清 Q 版小人。",
   "license": "CC-BY-NC-SA-4.0",
   "logo": "assets/observatory.svg",
   "suggestedPrompts": [
-    "帮我微调星屿工坊的夜轨或晨雾配色",
+    "帮我微调丝绒曜蓝暗色模式的主色或呼吸灯强度",
     "预览并检查星屿工坊在强对比度模式下的效果",
-    "给星屿工坊调整流星雨或像素小人散步节奏"
+    "调整右下角 Q 版像素小人的大小或互动细节"
   ],
   "keywords": [
     "theme",
-    "astronomy",
-    "light",
+    "obsidian",
+    "indigo",
+    "breathing-glow",
     "dark",
+    "light",
     "星屿工坊"
   ]
 }

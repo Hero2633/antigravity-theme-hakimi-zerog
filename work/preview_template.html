@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星屿工坊 · Stellar Atelier 预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei UI',sans-serif;background:var(--background);color:var(--foreground);overflow:hidden;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;justify-content:space-between;flex-wrap:wrap;background:var(--sidebar);border-bottom:1px solid var(--border);z-index:10}
+header .brand{display:flex;align-items:center;gap:10px}
+header strong{font-weight:600;font-size:15px}
+header small{font-size:12px;opacity:.72}
+nav{display:flex;gap:4px}
+button{background:none;border:1px solid transparent;color:inherit;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s}
+button.on{background:var(--primary);color:var(--primaryForeground)}
+button:hover{border-color:var(--primary)}
+.app{flex:1;display:flex;min-height:0;overflow:hidden}
+aside{width:260px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px 10px;gap:6px;user-select:none}
+.aside-top{display:flex;align-items:center;gap:8px;padding:4px 8px 10px;font-size:13px;opacity:.85}
+.dot-logo{width:10px;height:10px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+.side-btn{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13px;opacity:.82}
+.side-btn.new{border:1px solid var(--border);background:color-mix(in srgb,var(--card) 55%,transparent);opacity:.95}
+.side-sec{margin:12px 8px 4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.52}
+.proj{padding:6px 8px 2px;font-size:12px;opacity:.62;display:flex;align-items:center;gap:6px}
+.chat-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;font-size:13px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item span{overflow:hidden;text-overflow:ellipsis}
+.chat-item em{font-style:normal;font-size:11px;opacity:.55;margin-left:8px;flex-shrink:0}
+.chat-item.active{background:color-mix(in srgb,var(--primary) 16%,var(--card));border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);opacity:1;font-weight:500}
+.aside-foot{margin-top:auto;padding:8px 10px;border-top:1px solid var(--border);font-size:12px;opacity:.72;display:flex;align-items:center;gap:8px}
+main{position:relative;flex:1;isolation:isolate;overflow:hidden;min-width:0;background:var(--background)}
+.topbar{height:44px;display:flex;align-items:center;padding:0 18px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--background) 78%,transparent);backdrop-filter:blur(10px);font-size:13px;position:relative;z-index:2}
+.topbar b{font-weight:500;opacity:.92}
+.topbar span{opacity:.5;margin:0 6px}
+.stage{position:relative;height:calc(100% - 44px);overflow:hidden}
+#scene{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;pointer-events:none;z-index:-3}
+.home #scene{mask-image:linear-gradient(black 12%,#0009 35%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.07) 72%,transparent 85%);-webkit-mask-image:linear-gradient(black 12%,#0009 35%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.07) 72%,transparent 85%)}
+.home article,.chat h1,.home #veil{display:none}
+.chat.strong #veil{position:absolute;inset:0;background:var(--background);opacity:.55;z-index:-1}
+h1{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:.01em;text-align:center;margin:0 auto 22px;padding:10px 26px;width:fit-content;border-radius:999px;background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid var(--cardBorder);backdrop-filter:blur(16px)}
+section,article{width:min(768px,calc(100% - 96px));margin:0 auto}
+section{position:absolute;bottom:20px;left:50%;transform:translateX(-50%)}
+.home section{bottom:26%}
+.compose,.ask{border:1px solid var(--cardBorder);background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.10);border-radius:16px;padding:14px 16px;backdrop-filter:blur(14px)}
+.bar{display:flex;align-items:center;gap:10px;margin-top:12px;opacity:.92;font-size:12.5px}
+.send{display:grid;place-items:center;margin-left:auto;background:var(--primary);color:var(--primaryForeground);width:28px;height:28px;border-radius:50%;font-style:normal;font-size:15px;font-weight:700}
+article{padding:36px 0 0;line-height:1.78}
+.ask{width:fit-content;margin-left:auto;font-size:14px;padding:10px 16px;margin-bottom:22px}
+h2{margin:0 0 8px;font-size:17px;font-weight:600}
+p{margin:0 0 14px;opacity:.94}
+pre{border-radius:12px;background:color-mix(in srgb,var(--foreground) 4%,var(--card));padding:16px 18px;font:13.5px/1.68 'Cascadia Code',Consolas,monospace;overflow:hidden;border:1px solid var(--border);color:var(--codeForeground);margin:0 0 16px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border:1px solid var(--border);border-radius:10px;background:color-mix(in srgb,var(--card) 72%,transparent);font-size:12.5px;opacity:.88}
+.meta-row .ok{color:var(--success);font-weight:500}
+.meta-row .review{padding:3px 10px;border:1px solid var(--border);border-radius:6px}
+footer{height:30px;display:flex;align-items:center;justify-content:center;font-size:11.5px;opacity:.68;background:var(--sidebar);border-top:1px solid var(--border)}
+body.clean header,body.clean footer{display:none}
+@media(max-width:900px){aside{display:none}section,article{width:calc(100% - 36px)}}
+</style>
+<header>
+  <div class="brand"><strong>星屿工坊 · Stellar Atelier</strong><small>v2.5.0 离线交互预览</small></div>
+  <nav><button id="light">云雾柔蓝 · 浅色</button><button id="dark">丝绒曜蓝 · 深色</button></nav>
+  <nav><button id="home">首页</button><button id="chat">对话</button></nav>
+  <nav><button id="motion">动效</button><button id="contrast">强对比度</button></nav>
+</header>
+<div class="app">
+  <aside>
+    <div class="aside-top"><span class="dot-logo"></span><strong>Workspace</strong></div>
+    <div class="side-btn new">+ New Conversation</div>
+    <div class="side-btn">◷ Automations</div>
+    <div class="side-btn">⌘ Plugins</div>
+    <div class="side-sec">Projects</div>
+    <div class="proj">▸ stellar-atelier</div>
+    <div class="chat-item active"><span>主题视觉预览与配色调优</span><em>now</em></div>
+    <div class="chat-item"><span>呼吸灯动效性能优化</span><em>2h</em></div>
+    <div class="chat-item"><span>GitHub Actions 打包配置</span><em>1d</em></div>
+    <div class="proj">▸ demo-frontend</div>
+    <div class="chat-item"><span>组件库深浅色令牌梳理</span><em>3d</em></div>
+    <div class="chat-item"><span>无障碍对比度自动检查</span><em>5d</em></div>
+    <div class="aside-foot">⚙ Settings</div>
+  </aside>
+  <main class="chat">
+    <div class="topbar"><span>stellar-atelier</span><span>/</span><b>主题视觉预览与配色调优</b></div>
+    <div class="stage">
+      <img id="scene" alt="">
+      <div id="veil"></div>
+      <article>
+        <div class="ask">帮我预览一下星屿工坊 v2.5.0 的双模式效果。</div>
+        <h2>丝绒午夜曜蓝 × 云雾柔蓝</h2>
+        <p>侧边栏、主画布与浮起卡片建立清晰的三层阶梯，统一采用低眩光电光靛紫主色；根级视口呼吸灯仅驱动纯合成层 <code>opacity</code>，零卡顿且支持减少动态效果。</p>
+        <pre><span style="color:var(--comment)">// Stellar Atelier · v2.5.0 Theme Tokens</span>
+<span style="color:var(--keyword)">export const</span> theme = <span style="color:var(--function)">defineTheme</span>({
+  <span style="color:var(--property)">dark</span>:  <span style="color:var(--string)">'Velvet Midnight Indigo'</span>,
+  <span style="color:var(--property)">light</span>: <span style="color:var(--string)">'Soft Mist Indigo'</span>,
+  <span style="color:var(--property)">fps</span>:   <span style="color:var(--number)">60</span>,
+  <span style="color:var(--property)">reducedMotion</span>: <span style="color:var(--constant)">true</span>
+})</pre>
+        <div class="meta-row">
+          <span>3 files changed <span class="ok">+124 -18</span></span>
+          <span class="review">Review</span>
+        </div>
+      </article>
+      <section>
+        <h1>今天想探索什么？</h1>
+        <div class="compose">
+          <span style="opacity:.62">输入问题或使用 / 命令...</span>
+          <div class="bar">＋ <span>Gemini</span> ⌄ <i class="send">↑</i></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<footer>本页仅使用虚构演示数据模拟 Antigravity 布局与配色，不含任何真实对话或隐私信息。</footer>
+<script>
+const presets=/*__PRESETS_JSON__*/;
+const params=new URLSearchParams(location.search);
+let mode=params.get('mode')==='light'?'light':'dark';
+let surface=params.get('surface')==='home'?'home':'chat';
+let strong=params.get('contrast')==='1';
+let animate=params.get('motion')==='0'?false:!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(params.get('clean')==='1')document.body.classList.add('clean');
+const override=new Map();
+function wallpaper(src){
+  if(!override.has(src)){
+    const [prefix,body]=src.split(',');
+    const svg=atob(body);
+    override.set(src,[
+      svg.replace('<style>','<style>*{animation:none!important}'),
+      svg.replaceAll('prefers-reduced-motion:reduce','max-width:0px')
+    ].map(s=>prefix+','+btoa(s)));
+  }
+  return override.get(src)[Number(animate)];
+}
+function render(){
+  const cfg=presets.find(c=>c.mode===mode)||presets[0],s=cfg.seeds;
+  for(const [k,v] of Object.entries({...s,...cfg.syntax})){
+    document.body.style.setProperty('--'+k,(strong&&s[k+'Strong'])||v);
+  }
+  document.querySelector('main').className=surface+(strong?' strong':'');
+  document.querySelector('#scene').src=wallpaper(cfg.wallpapers[surface].src);
+  for(const b of document.querySelectorAll('button')){
+    const on=b.id===mode||b.id===surface||(b.id==='contrast'&&strong)||(b.id==='motion'&&animate);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on);
+  }
+}
+for(const b of document.querySelectorAll('button')){
+  b.onclick=()=>{
+    if(b.id==='contrast')strong=!strong;
+    else if(b.id==='motion')animate=!animate;
+    else if(b.id==='home'||b.id==='chat')surface=b.id;
+    else mode=b.id;
+    render();
+  };
+}
+render();
+</script>
+</html>

@@ -1,16 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="sky" x2=".4" y2="1"><stop stop-color="#222044"/><stop offset="1" stop-color="#61528B"/></linearGradient>
-    <linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#DCDFFF"/><stop offset="1" stop-color="#B793E8"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1015"/>
+      <stop offset="0.55" stop-color="#13161E"/>
+      <stop offset="1" stop-color="#10131A"/>
+    </linearGradient>
+    <radialGradient id="indigoGlow" cx="0.26" cy="0.28" r="0.64">
+      <stop offset="0" stop-color="#5464F4" stop-opacity="0.72"/>
+      <stop offset="0.52" stop-color="#4F46E5" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="0.80" cy="0.74" r="0.60">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.60"/>
+      <stop offset="0.55" stop-color="#60A5FA" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.98"/>
+      <stop offset="0.52" stop-color="#F1F3F9" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="arc2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5464F4" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#60A5FA" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#C4B5FD" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#7DA2FF" stop-opacity="0.42"/>
+    </linearGradient>
+    <clipPath id="card">
+      <rect x="13" y="13" width="102" height="102" rx="28"/>
+    </clipPath>
   </defs>
-  <rect x="12" y="12" width="104" height="104" rx="28" fill="url(#sky)" stroke="#FFDEA4" stroke-opacity=".3" stroke-width="1.5"/>
-  <g transform="translate(64 64) scale(.92) translate(-64 -64)">
-    <g stroke="#FFDEA4" stroke-width="3.4" fill="none">
-      <path d="M30 94V61a34 34 0 0 1 68 0v33M23 95h82" stroke-linecap="round"/>
-      <ellipse cx="64" cy="61" rx="39" ry="10" transform="rotate(-26 64 61)" stroke-width="2"/>
-    </g>
-    <path d="M64 32Q67 58 90 61Q67 64 64 89Q61 64 38 61Q61 58 64 32Z" fill="url(#glass)"/>
-    <path d="M64 43L69 57L82 61L68 65L64 80L60 65L46 61L60 57Z" fill="#FFF0CA"/>
-    <circle fill="#FFC78B" cx="86" cy="78" r="3"/>
+  <g clip-path="url(#card)">
+    <rect x="13" y="13" width="102" height="102" fill="url(#bg)"/>
+    <rect x="13" y="13" width="102" height="102" fill="url(#indigoGlow)"/>
+    <rect x="13" y="13" width="102" height="102" fill="url(#violetGlow)"/>
+    <path d="M8 82C34 40 68 94 120 38" fill="none" stroke="url(#arc1)" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    <path d="M12 62C42 104 76 26 118 66" fill="none" stroke="url(#arc2)" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+    <path d="M64 38Q66.8 60 88 64Q66.8 68 64 90Q61.2 68 40 64Q61.2 60 64 38Z" fill="url(#arc1)" opacity="0.96"/>
   </g>
+  <rect x="13" y="13" width="102" height="102" rx="28" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
 </svg>
